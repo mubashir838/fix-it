@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixIt | Premium Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --primary: #6366f1;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: radial-gradient(circle at top right, #eef2ff, #f8fafc);
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism Effect */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .gradient-card {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+
+        .worker-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .worker-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.25);
+        }
+
+        .nav-link.active {
+            background: #6366f1;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Hide Scrollbar */
+        ::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="p-0 m-0">
+
+    <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 glass px-6 py-3 rounded-full flex items-center gap-2 z-50 shadow-2xl border border-white/50">
+        <button onclick="changeTab('home', this)" class="nav-link active px-6 py-2 rounded-full font-bold transition-all duration-300">
+            <i class="fa-solid fa-house mr-2"></i>Home
+        </button>
+        <button onclick="changeTab('search', this)" class="nav-link px-6 py-2 rounded-full font-bold transition-all duration-300 text-slate-500">
+            <i class="fa-solid fa-compass mr-2"></i>Explore
+        </button>
+        <button onclick="toggleNotifications()" class="px-4 py-2 text-slate-500 relative">
+            <i class="fa-solid fa-bell text-xl"></i>
+            <span class="absolute top-2 right-3 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+        </button>
+    </nav>
+
+    <div class="max-w-5xl mx-auto px-6 pt-10 pb-32">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+            <div>
+                <h1 class="text-4xl font-extrabold tracking-tight text-slate-900">FixIt<span class="text-indigo-600">.</span></h1>
+                <p class="text-slate-500 font-medium">Lahore's Elite Service Network</p>
+            </div>
+            
+            <div class="relative w-full md:w-96">
+                <input type="text" id="mainSearch" onkeyup="searchWorker()" placeholder="Try 'Plumber' or 'Zubair'..." 
+                    class="w-full pl-12 pr-4 py-4 glass rounded-2xl shadow-inner outline-none focus:ring-2 focus:ring-indigo-400 transition-all font-semibold">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-5 text-indigo-500"></i>
+            </div>
+        </div>
+
+        <div id="home-tab" class="animate__animated animate__fadeIn">
+            <div class="gradient-card rounded-[2.5rem] p-10 text-white shadow-2xl relative overflow-hidden mb-12">
+                <div class="relative z-10">
+                    <span class="bg-white/20 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">New Feature</span>
+                    <h2 class="text-5xl font-black mt-4 leading-tight">Expert Help<br>In 30 Minutes.</h2>
+                    <p class="mt-4 text-indigo-100 max-w-sm">Tap on a category below to see available professionals near you.</p>
+                </div>
+                <i class="fa-solid fa-bolt-lightning absolute -right-10 -bottom-10 text-[18rem] text-white/10 rotate-12"></i>
+            </div>
+
+            <h3 class="text-xl font-extrabold mb-6 flex items-center">
+                <span class="w-8 h-1 bg-indigo-600 mr-3 rounded-full"></span> Quick Categories
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                <div onclick="filterCategory('plumber')" class="glass p-6 rounded-[2rem] text-center cursor-pointer hover:bg-indigo-50 transition-colors group border-2 border-transparent hover:border-indigo-200">
+                    <i class="fa-solid fa-droplet text-3xl text-indigo-500 group-hover:scale-110 transition-transform"></i>
+                    <p class="mt-3 font-bold">Plumbing</p>
+                </div>
+                <div onclick="filterCategory('electrician')" class="glass p-6 rounded-[2rem] text-center cursor-pointer hover:bg-indigo-50 transition-colors group border-2 border-transparent hover:border-indigo-200">
+                    <i class="fa-solid fa-bolt text-3xl text-yellow-500 group-hover:scale-110 transition-transform"></i>
+                    <p class="mt-3 font-bold">Electrician</p>
+                </div>
+                <div onclick="filterCategory('carpenter')" class="glass p-6 rounded-[2rem] text-center cursor-pointer hover:bg-indigo-50 transition-colors group border-2 border-transparent hover:border-indigo-200">
+                    <i class="fa-solid fa-hammer text-3xl text-orange-500 group-hover:scale-110 transition-transform"></i>
+                    <p class="mt-3 font-bold">Carpenter</p>
+                </div>
+                <div onclick="filterCategory('all')" class="glass p-6 rounded-[2rem] text-center cursor-pointer hover:bg-slate-900 hover:text-white transition-all">
+                    <i class="fa-solid fa-border-all text-3xl"></i>
+                    <p class="mt-3 font-bold">All Fixes</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="search-tab" class="">
+            <div id="workerGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="worker-card glass p-6 rounded-[2.5rem] flex items-center border border-white" data-category="plumber" data-name="Zubair Ahmed">
+                    <div class="relative">
+                        <img src="https://i.pravatar.cc/150?u=1" class="w-24 h-24 rounded-3xl object-cover shadow-lg">
+                        <span class="absolute -bottom-2 -right-2 bg-green-500 w-6 h-6 rounded-full border-4 border-white"></span>
+                    </div>
+                    <div class="ml-6 flex-grow">
+                        <h4 class="text-xl font-black text-slate-800">Zubair Ahmed</h4>
+                        <div class="flex items-center text-indigo-600 font-bold text-xs uppercase tracking-tighter">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 4.9 • Plumber
+                        </div>
+                        <button onclick="openProfile('Zubair Ahmed', 'Master Plumber', '12 yrs', '4.9')" class="mt-4 bg-slate-900 text-white px-6 py-2 rounded-xl text-sm font-bold hover:bg-indigo-600 transition shadow-lg shadow-slate-200">View Profile</button>
+                    </div>
+                </div>
+
+                <div class="worker-card glass p-6 rounded-[2.5rem] flex items-center border border-white" data-category="electrician" data-name="Asim Raza">
+                    <div class="relative">
+                        <img src="https://i.pravatar.cc/150?u=2" class="w-24 h-24 rounded-3xl object-cover shadow-lg">
+                        <span class="absolute -bottom-2 -right-2 bg-green-500 w-6 h-6 rounded-full border-4 border-white"></span>
+                    </div>
+                    <div class="ml-6 flex-grow">
+                        <h4 class="text-xl font-black text-slate-800">Asim Raza</h4>
+                        <div class="flex items-center text-indigo-600 font-bold text-xs uppercase tracking-tighter">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 4.7 • Electrician
+                        </div>
+                        <button onclick="openProfile('Asim Raza', 'Electrician', '5 yrs', '4.7')" class="mt-4 bg-slate-900 text-white px-6 py-2 rounded-xl text-sm font-bold hover:bg-indigo-600 transition shadow-lg shadow-slate-200">View Profile</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="p-modal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-md z-[100] flex items-end md:items-center justify-center">
+        <div class="bg-white w-full max-w-lg rounded-t-[3rem] md:rounded-[3rem] p-10 animate__animated animate__slideInUp">
+            <div class="w-20 h-1.5 bg-slate-200 rounded-full mx-auto mb-8 md:hidden"></div>
+            <div class="text-center">
+                <h2 id="modal-name" class="text-4xl font-black text-slate-900">Name</h2>
+                <p id="modal-type" class="text-indigo-600 font-bold tracking-widest uppercase text-sm mt-2">Type</p>
+                
+                <div class="flex justify-center gap-4 mt-8">
+                    <div class="bg-slate-50 px-6 py-4 rounded-3xl border border-slate-100 w-1/2">
+                        <p class="text-xs text-slate-400 font-bold uppercase">Experience</p>
+                        <p id="modal-exp" class="text-xl font-black mt-1">--</p>
+                    </div>
+                    <div class="bg-slate-50 px-6 py-4 rounded-3xl border border-slate-100 w-1/2">
+                        <p class="text-xs text-slate-400 font-bold uppercase">Rating</p>
+                        <p id="modal-rate" class="text-xl font-black mt-1 text-yellow-500">--</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 space-y-3">
+                    <button class="w-full bg-indigo-600 text-white py-5 rounded-3xl font-black text-lg shadow-2xl shadow-indigo-200 hover:scale-[1.02] transition">Book Appointment</button>
+                    <button onclick="closeProfile()" class="w-full bg-slate-100 text-slate-500 py-4 rounded-3xl font-bold">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Navigation Logic
+        function changeTab(tab, btn) {
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active', 'text-slate-500'));
+            btn.classList.add('active');
+            
+            if(tab === 'search') {
+                document.getElementById('home-tab').style.display = 'none';
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            } else {
+                document.getElementById('home-tab').style.display = 'block';
+            }
+        }
+
+        // 2. Real-time Search Logic
+        function searchWorker() {
+            let input = document.getElementById('mainSearch').value.toLowerCase();
+            let cards = document.querySelectorAll('.worker-card');
+            
+            cards.forEach(card => {
+                let name = card.getAttribute('data-name').toLowerCase();
+                let cat = card.getAttribute('data-category').toLowerCase();
+                if(name.includes(input) || cat.includes(input)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // 3. Category Filter Logic
+        function filterCategory(cat) {
+            document.getElementById('mainSearch').value = (cat === 'all') ? '' : cat;
+            searchWorker();
+            // Scroll to results
+            document.getElementById('workerGrid').scrollIntoView({behavior: 'smooth'});
+        }
+
+        // 4. Modal Logic
+        function openProfile(name, type, exp, rate) {
+            document.getElementById('modal-name').innerText = name;
+            document.getElementById('modal-type').innerText = type;
+            document.getElementById('modal-exp').innerText = exp;
+            document.getElementById('modal-rate').innerText = rate + ' ★';
+            document.getElementById('p-modal').classList.remove('hidden');
+        }
+        function closeProfile() {
+            document.getElementById('p-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
